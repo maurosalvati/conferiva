@@ -1,0 +1,10 @@
+(function(){var f=document.getElementById('herr'),err=document.getElementById('err'),res=document.getElementById('res');
+f.addEventListener('submit',function(e){e.preventDefault();function g(n){return [].map.call(f.querySelectorAll('[name='+n+']:checked'),function(x){return x.value})}
+var o=g('onde'),p=g('pix'),d=g('div');if(!o.length||!p.length||!d.length){err.textContent='Responda as três perguntas: marque pelo menos uma opção em cada uma.';return}err.textContent='';
+var L=[];if(o.indexOf('site')>-1)L.push('Declare o endereço exato do seu site de venda.');if(o.indexOf('plat')>-1)L.push('Declare qual plataforma vende seus ingressos e o link da página do evento.');if(o.indexOf('fis')>-1)L.push('Declare o endereço e o horário do ponto físico.');
+L.push(p[0]==='sim'?'Informe qual nome e CNPJ o comprador deve ver antes de confirmar o Pix.':'Declare que o evento não recebe por Pix.');
+if(d.indexOf('busca')>-1)L.push('Avise que resultados “Patrocinado” precisam ser conferidos.');if(d.indexOf('grupos')>-1)L.push('Avise para não comprar por links soltos em grupos de mensagens.');if(d.indexOf('redes')>-1)L.push('Coloque o link da página na bio e em publicações fixadas dos seus perfis.');
+L.push('Ligue a página aos perfis oficiais do evento.','Informe onde o público deve reportar cópias.','Avise a equipe da portaria sobre ingressos de origem não declarada.');
+res.innerHTML='';L.forEach(function(t){var li=document.createElement('li');li.textContent=t;res.appendChild(li)});document.getElementById('tit').textContent='Sua lista';document.getElementById('estado').textContent='Lista pronta com '+L.length+' itens.';track('tool_used')});
+document.getElementById('copiar').addEventListener('click',function(){copyText([].map.call(res.children,function(l){return '- '+l.textContent}).join('\n'),document.getElementById('cmsg'),'Lista copiada.','Não foi possível copiar: selecione o texto e copie.',document.getElementById('pre'))});
+var b=document.getElementById('imprimir');if(window.top===window){b.hidden=false;b.addEventListener('click',function(){window.print()})}})();
